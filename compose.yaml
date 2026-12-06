@@ -1,0 +1,17 @@
+services:
+  outlet:
+    build: .
+    environment:
+      MCP_LISTEN_ADDR: "0.0.0.0:8080"
+      MCP_BEARER_TOKEN: ${MCP_BEARER_TOKEN:?set MCP_BEARER_TOKEN}
+      HUE_BRIDGE_URL: ${HUE_BRIDGE_URL:?set HUE_BRIDGE_URL}
+      HUE_CERT_SHA256: ${HUE_CERT_SHA256:?set HUE_CERT_SHA256}
+      HUE_APP_KEY: ${HUE_APP_KEY:?set HUE_APP_KEY}
+      HUE_DEVICE_ID: ${HUE_DEVICE_ID:?set HUE_DEVICE_ID}
+      HUE_LIGHT_ID: ${HUE_LIGHT_ID:?set HUE_LIGHT_ID}
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
